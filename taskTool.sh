@@ -5,10 +5,10 @@ echo "Entrez la description de la tache :"
 read description
 
 if [ ! -f tass.txt ];then
-id=1
+	id=1
 else
-id=$(wc -1 < tasks.txt)
-id=$((id+1))
+	id=$(wc -1 < tasks.txt)
+i	d=$((id+1))
 fi
 
 echo "$id|$description|0" >> tasks.txt
@@ -16,4 +16,22 @@ echo "Tache ajoutee avec ID $id"
 
 git add taskTool.sh  tasks.txt
 git commit -m "ajout une fonction ajouter_tache"
+
+}
+
+supprimer_tache(){
+echo "Entrez L'ID de la tache a supprimer :"
+read id 
+
+while read line 
+do 
+task_id=$(echo $line | cut -d'|' if1)
+
+	if [ "$task_id" != "$line" ];then
+fi
+
+done < taskes.txt
+
+mv temp.txt tasks.txt
+git commit -m "ajout une fonction supprimer_tache
 
