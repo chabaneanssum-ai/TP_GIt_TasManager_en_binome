@@ -28,6 +28,7 @@ do
 task_id=$(echo $line | cut -d'|' if1)
 
 	if [ "$task_id" != "$line" ];then
+	echo "$line" >> temp.txt
 fi
 
 done < taskes.txt
@@ -102,5 +103,6 @@ case $choix in
 4) afficher_taches ;;
 5) exit ;;
 *) echo "Choix invalide" ;;
-
+esac
 done 
+}
