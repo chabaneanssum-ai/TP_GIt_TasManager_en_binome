@@ -84,3 +84,23 @@ done < tasks.txt
 git add tasks.txt
 git commit "ajout fonction afficher_taches"
 }
+
+while true
+do
+echo "1. ajouter tache "
+echo "2. suprimer une tache"
+echo "3. marque tache terminee"
+echo "4. Afficher une tache"
+echo "5. Quitter"
+
+read choix
+
+case $choix in
+1) ajouter_tache ;;
+2) supprimer_tache ;;
+3) marquer_terminee ;;
+4) afficher_taches ;;
+5) exit ;;
+*) echo "Choix invalide" ;;
+
+done 
