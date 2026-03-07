@@ -58,3 +58,29 @@ git add taskTool.sh tasks.txt
 git commit " ajout une fonction un marquent_terminee"
 }
 
+afficher_taches(){
+if [ ! -f tasks.txt ];then
+echo "Aucune tache enregistree."
+return
+fi
+echo "============================"
+echo "      LISTE DES TACHE      "
+echo "============================"
+
+while read line
+do
+id=$(echo $line | cut -d'|' -f1)
+desc=$(echo $line | cut -d'|' -f2)
+status=$(echo $line | cut -d'|' -f3)
+
+if [ "$status" = "1" ]; then
+echo "[^] $id - $desc (terminee)"
+else
+echo "[ ] $id - $desc (En cours)"
+fi 
+
+done < tasks.txt
+
+git add tasks.txt
+git commit "ajout fonction afficher_taches"
+}
